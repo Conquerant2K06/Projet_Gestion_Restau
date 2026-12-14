@@ -1,0 +1,1045 @@
+{
+  "timestamp": "2026-12-14T23:44:21",
+  "duration": 4.78,
+  "exitstatus": 0,
+  "summary": {
+    "total": 94,
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0
+  },
+  "by_marker": {
+    "integration": {
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unit": {
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "functional": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "by_module": {
+    "test_integration_auth.py": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.0987
+    },
+    "test_integration_dishes.py": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.1883
+    },
+    "test_integration_health.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.1707
+    },
+    "test_integration_misc.py": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.2242
+    },
+    "test_integration_orders.py": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.4209
+    },
+    "test_integration_reservations_tables.py": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.2033
+    },
+    "test_unit_helpers.py": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.0043
+    },
+    "test_unit_models.py": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.0338
+    },
+    "test_unit_schemas.py": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.0032
+    },
+    "test_journeys.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.437
+    }
+  },
+  "tests": [
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestLogin::test_login_admin",
+      "name": "test_login_admin",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0085,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestLogin::test_login_case_insensitive",
+      "name": "test_login_case_insensitive",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.006,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestLogin::test_login_unknown",
+      "name": "test_login_unknown",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0057,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestLogin::test_login_wrong_password",
+      "name": "test_login_wrong_password",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0055,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestRegister::test_register_case_insensitive_email",
+      "name": "test_register_case_insensitive_email",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0132,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestRegister::test_register_duplicate",
+      "name": "test_register_duplicate",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0176,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestRegister::test_register_ok",
+      "name": "test_register_ok",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0189,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestRegister::test_register_short_password",
+      "name": "test_register_short_password",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0048,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_auth.py::TestLogin::test_register_then_login",
+      "name": "test_register_then_login",
+      "module": "test_integration_auth.py",
+      "outcome": "passed",
+      "duration": 0.0185,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_create",
+      "name": "test_create",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0203,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_delete",
+      "name": "test_delete",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.036,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_filter_available",
+      "name": "test_filter_available",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0133,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_filter_by_category",
+      "name": "test_filter_by_category",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0097,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_filter_unavailable",
+      "name": "test_filter_unavailable",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.009,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestCategories::test_list",
+      "name": "test_list",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0099,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_list_all",
+      "name": "test_list_all",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0135,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_search",
+      "name": "test_search",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0089,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_toggle_availability",
+      "name": "test_toggle_availability",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0329,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_update",
+      "name": "test_update",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0296,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_dishes.py::TestDishes::test_update_unknown",
+      "name": "test_update_unknown",
+      "module": "test_integration_dishes.py",
+      "outcome": "passed",
+      "duration": 0.0052,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestStaticFiles::test_admin_served",
+      "name": "test_admin_served",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.0109,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestHealth::test_health_ok",
+      "name": "test_health_ok",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.0065,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestStaticFiles::test_index_served",
+      "name": "test_index_served",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.127,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestStaticFiles::test_public_css",
+      "name": "test_public_css",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.0084,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestStaticFiles::test_public_js",
+      "name": "test_public_js",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.0107,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_health.py::TestStaticFiles::test_unknown_returns_404",
+      "name": "test_unknown_returns_404",
+      "module": "test_integration_health.py",
+      "outcome": "passed",
+      "duration": 0.0072,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestDeliveries::test_delivery_only",
+      "name": "test_delivery_only",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0252,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestStock::test_entry_increases_and_normalises",
+      "name": "test_entry_increases_and_normalises",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0211,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestStock::test_entry_unknown",
+      "name": "test_entry_unknown",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0075,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestCash::test_especes_counted_after_payment",
+      "name": "test_especes_counted_after_payment",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0456,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestStock::test_list",
+      "name": "test_list",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0093,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestDashboard::test_reflects_new_order",
+      "name": "test_reflects_new_order",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0426,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestClients::test_sorted_by_points_desc",
+      "name": "test_sorted_by_points_desc",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0105,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestDashboard::test_structure",
+      "name": "test_structure",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0155,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestCash::test_structure",
+      "name": "test_structure",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0078,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestCash::test_wave_order_counted_immediately",
+      "name": "test_wave_order_counted_immediately",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0286,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_misc.py::TestReports::test_weekly",
+      "name": "test_weekly",
+      "module": "test_integration_misc.py",
+      "outcome": "passed",
+      "duration": 0.0105,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_client_auto_created",
+      "name": "test_client_auto_created",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0308,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_delivery_adds_fee",
+      "name": "test_delivery_adds_fee",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.017,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestLifecycle::test_delivery_flow",
+      "name": "test_delivery_flow",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0429,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_dine_in_marks_table_busy",
+      "name": "test_dine_in_marks_table_busy",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0193,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_empty_items_rejected",
+      "name": "test_empty_items_rejected",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0046,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestListOrders::test_filters",
+      "name": "test_filters",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0375,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestLifecycle::test_full_dine_in",
+      "name": "test_full_dine_in",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.1234,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestKitchen::test_only_active_orders",
+      "name": "test_only_active_orders",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0575,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_same_client_increments",
+      "name": "test_same_client_increments",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0554,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestCreateOrder::test_takeaway",
+      "name": "test_takeaway",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0198,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_orders.py::TestLifecycle::test_unknown_order",
+      "name": "test_unknown_order",
+      "module": "test_integration_orders.py",
+      "outcome": "passed",
+      "duration": 0.0127,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestReservations::test_create",
+      "name": "test_create",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0204,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestTables::test_initial_state",
+      "name": "test_initial_state",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0061,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestTables::test_list",
+      "name": "test_list",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0084,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestReservations::test_refs_are_unique",
+      "name": "test_refs_are_unique",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.068,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestTables::test_toggle",
+      "name": "test_toggle",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0393,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestTables::test_unknown",
+      "name": "test_unknown",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0078,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestReservations::test_update_status",
+      "name": "test_update_status",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0458,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_integration_reservations_tables.py::TestReservations::test_update_unknown",
+      "name": "test_update_unknown",
+      "module": "test_integration_reservations_tables.py",
+      "outcome": "passed",
+      "duration": 0.0075,
+      "markers": [
+        "integration"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestAuthJourney::test_admin_can_login",
+      "name": "test_admin_can_login",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.0133,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestClientJourney::test_browse_order_reserve",
+      "name": "test_browse_order_reserve",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.0749,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestDeliveryJourney::test_full_delivery",
+      "name": "test_full_delivery",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.1086,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestAdminJourney::test_order_processed_and_paid",
+      "name": "test_order_processed_and_paid",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.1729,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestAuthJourney::test_register_never_admin",
+      "name": "test_register_never_admin",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.0213,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/fonctionnels/test_journeys.py::TestStockJourney::test_replenish_clears_alert",
+      "name": "test_replenish_clears_alert",
+      "module": "test_journeys.py",
+      "outcome": "passed",
+      "duration": 0.046,
+      "markers": [
+        "functional"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestOrderLabels::test_all_statuses_present",
+      "name": "test_all_statuses_present",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0005,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_days",
+      "name": "test_days",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestHashPassword::test_deterministic",
+      "name": "test_deterministic",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestHashPassword::test_different",
+      "name": "test_different",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestFrDate::test_january_first",
+      "name": "test_january_first",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_just_now",
+      "name": "test_just_now",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestFrDate::test_leap_february",
+      "name": "test_leap_february",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestHashPassword::test_length",
+      "name": "test_length",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0004,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_many_hours",
+      "name": "test_many_hours",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestHashPassword::test_matches_manual_formula",
+      "name": "test_matches_manual_formula",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_minutes",
+      "name": "test_minutes",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestFrDate::test_monday",
+      "name": "test_monday",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_none",
+      "name": "test_none",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestAgo::test_one_hour",
+      "name": "test_one_hour",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_helpers.py::TestFrDate::test_sunday",
+      "name": "test_sunday",
+      "module": "test_unit_helpers.py",
+      "outcome": "passed",
+      "duration": 0.0006,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestUser::test_admin_role",
+      "name": "test_admin_role",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0032,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestOrder::test_cascade_delete",
+      "name": "test_cascade_delete",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0096,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestCategory::test_create",
+      "name": "test_create",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0033,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestUser::test_default_role",
+      "name": "test_default_role",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0032,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestOrder::test_items_relationship",
+      "name": "test_items_relationship",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0055,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestDish::test_relationship",
+      "name": "test_relationship",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0067,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_models.py::TestCategory::test_unique_name",
+      "name": "test_unique_name",
+      "module": "test_unit_models.py",
+      "outcome": "passed",
+      "duration": 0.0023,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestAuthSchemas::test_auth_out_admin",
+      "name": "test_auth_out_admin",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0006,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestAuthSchemas::test_auth_out_default_role",
+      "name": "test_auth_out_default_role",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestDishIn::test_defaults",
+      "name": "test_defaults",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestOrderIn::test_empty_items",
+      "name": "test_empty_items",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestDishIn::test_minimal",
+      "name": "test_minimal",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestOrderIn::test_minimal",
+      "name": "test_minimal",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestReservationIn::test_minimal",
+      "name": "test_minimal",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestDishIn::test_missing_name",
+      "name": "test_missing_name",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0004,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestReservationIn::test_missing_required",
+      "name": "test_missing_required",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "markers": [
+        "unit"
+      ]
+    },
+    {
+      "nodeid": "tests/backend/test_unit_schemas.py::TestAuthSchemas::test_register",
+      "name": "test_register",
+      "module": "test_unit_schemas.py",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "markers": [
+        "unit"
+      ]
+    }
+  ]
+}

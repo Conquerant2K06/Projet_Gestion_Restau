@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA CASE BLEUE — Back-office gérant</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">C</div>
+      <div><b>LA CASE BLEUE</b><small>GESTION RESTAURANT</small></div>
+    </div>
+    <div class="navlabel">ESPACE DE TRAVAIL</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span><span>Tableau de bord</span></button>
+      <button data-page="orders"><span class="ico">☷</span><span>Commandes</span></button>
+      <button data-page="menu"><span class="ico">♨</span><span>Carte & produits</span></button>
+      <button data-page="tables"><span class="ico">▤</span><span>Salle & réservations</span></button>
+      <button data-page="kitchen"><span class="ico">♨</span><span>Cuisine & bar</span></button>
+      <button data-page="stock"><span class="ico">▣</span><span>Stocks & achats</span></button>
+      <button data-page="delivery"><span class="ico">➤</span><span>Livraisons</span></button>
+      <button data-page="cash"><span class="ico">▤</span><span>Caisse & paiements</span></button>
+      <button data-page="clients"><span class="ico">♙</span><span>Clients & fidélité</span></button>
+      <button data-page="reports"><span class="ico">▥</span><span>Rapports</span></button>
+    </nav>
+    <div class="sidefoot">
+      LA CASE BLEUE · GRAND-BASSAM<br>
+      Solution de gestion — v1.0
+      <a href="index.html" class="btn secondary" style="display:block;text-align:center;margin-top:12px">← Retour au site</a>
+    </div>
+    <a href="tests-dashboard.html" class="btn secondary" style="display:block;text-align:center;margin-top:8px">🧪 Tests</a>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="crumb">LA CASE BLEUE <span> / </span><b id="crumb">Tableau de bord</b></div>
+      <div class="user">
+        <div class="avatar">AG</div>
+        <div><b style="font-size:12px">Administrateur</b><small>Gérant · Connecté</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="welcome">
+          <div><div class="eyebrow" id="todayLabel">—</div><h1>Bonjour, bienvenue 👋</h1><div class="sub">Voici un aperçu de l'activité de votre restaurant aujourd'hui.</div></div>
+          <div class="date" id="dateBox">◷ Aujourd'hui</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stathead">Chiffre d'affaires <span class="staticon">↗</span></div><strong id="stCa">—</strong><span class="trend" id="stCaTrend">—</span></div>
+          <div class="stat"><div class="stathead">Commandes du jour <span class="staticon">☷</span></div><strong id="stOrders">—</strong><span class="trend" id="stOrdersTrend">—</span></div>
+          <div class="stat"><div class="stathead">Tables occupées <span class="staticon">▤</span></div><strong id="stTables">—</strong><span class="trend" id="stTablesTrend">—</span></div>
+          <div class="stat"><div class="stathead">Alertes de stock <span class="staticon">!</span></div><strong id="stAlerts">—</strong><span style="color:#b27a2e;font-size:11px">Nécessitent votre attention</span></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <div class="panelhead"><div><h3>Commandes récentes</h3><div class="muted">Suivi des dernières commandes reçues</div></div><button class="btn secondary" onclick="go('orders')">Voir tout →</button></div>
+            <table class="table"><thead><tr><th>N° commande</th><th>Client / Table</th><th>Heure</th><th>Montant</th><th>Statut</th></tr></thead><tbody id="dashOrders"></tbody></table>
+          </div>
+          <div class="panel">
+            <div class="panelhead"><div><h3>Activité du jour</h3><div class="muted">Événements récents du système</div></div><span class="pill">En direct</span></div>
+            <div class="activity" id="dashActivity"></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <div class="panelhead"><h3>Ventes par catégorie</h3><span class="muted">Aujourd'hui</span></div>
+            <div class="barlist" id="catBars"></div>
+          </div>
+          <div class="panel">
+            <div class="panelhead"><h3>À surveiller</h3><span class="pill orange" id="alertsCount">—</span></div>
+            <div class="activity" id="dashAlerts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMANDES -->
+      <section class="page" id="orders">
+        <div class="welcome">
+          <div><div class="eyebrow">EXPLOITATION</div><h1>Gestion des commandes</h1><div class="sub">Commandes directes, panier, sur place, à emporter et livraison.</div></div>
+          <button class="btn" onclick="openNewOrder()">＋ Nouvelle commande</button>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="ordersSearch" placeholder="⌕ Rechercher une commande…">
+          <select class="search" id="ordersStatus">
+            <option value="all">Tous les statuts</option>
+            <option value="en_attente">En attente</option>
+            <option value="en_cuisine">En cuisine</option>
+            <option value="prete">Prête</option>
+            <option value="servie">Servie</option>
+            <option value="livree">Livrée</option>
+            <option value="annulee">Annulée</option>
+          </select>
+          <select class="search" id="ordersChannel">
+            <option value="all">Tous les canaux</option>
+            <option>Serveur</option>
+            <option>Directe</option>
+            <option>Téléphone</option>
+            <option>En ligne</option>
+            <option>Panier</option>
+          </select>
+        </div>
+        <div class="panel">
+          <table class="table">
+            <thead><tr><th>Référence</th><th>Origine</th><th>Mode</th><th>Articles</th><th>Total</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CARTE -->
+      <section class="page" id="menu">
+        <div class="welcome">
+          <div><div class="eyebrow">OFFRE DU RESTAURANT</div><h1>Carte & produits</h1><div class="sub">Gérez les catégories, articles, options et disponibilités.</div></div>
+          <button class="btn" onclick="openDish(null)">＋ Ajouter un article</button>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="menuSearch" placeholder="⌕ Rechercher un plat…">
+          <select class="search" id="menuCat">
+            <option value="all">Toutes les catégories</option>
+            <option>Entrées</option><option>Poissons</option><option>Viandes</option><option>Desserts</option><option>Boissons</option>
+          </select>
+        </div>
+        <div class="cards" id="menuCards"></div>
+      </section>
+
+      <!-- SALLE -->
+      <section class="page" id="tables">
+        <div class="welcome">
+          <div><div class="eyebrow">SALLE · TERRASSE · CAVE</div><h1>Salle & réservations</h1><div class="sub">Visualisez les tables et gérez les réservations et acomptes.</div></div>
+          <button class="btn" onclick="showToast('Les réservations arrivent depuis le site public')">＋ Réserver une table</button>
+        </div>
+        <div class="toolbar">
+          <span class="pill">Libre</span>
+          <span class="pill orange">Occupée</span>
+          <span class="pill blue">Réservée</span>
+          <span class="muted" id="tablesNote"></span>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h3>Plan de salle — Salle principale</h3><span class="muted" id="tableSummary"></span></div>
+          <div class="tablegrid" id="tableGrid"></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panelhead"><h3>Prochaines réservations</h3><button class="btn secondary" onclick="showToast('Calendrier — démonstration')">Voir le calendrier</button></div>
+          <table class="table">
+            <thead><tr><th>Client</th><th>Date & heure</th><th>Personnes</th><th>Acompte</th><th>Statut</th></tr></thead>
+            <tbody id="resTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUISINE -->
+      <section class="page" id="kitchen">
+        <div class="welcome">
+          <div><div class="eyebrow">PRODUCTION</div><h1>Écran cuisine & bar</h1><div class="sub">Les commandes transmises par les serveurs et les canaux digitaux.</div></div>
+          <span class="pill orange" id="kitchenCount">—</span>
+        </div>
+        <div class="kitchen" id="kitchenTickets"></div>
+      </section>
+
+      <!-- STOCKS -->
+      <section class="page" id="stock">
+        <div class="welcome">
+          <div><div class="eyebrow">APPROVISIONNEMENT</div><h1>Stocks & achats</h1><div class="sub">Suivi des ingrédients, mouvements, inventaires et fournisseurs.</div></div>
+          <button class="btn" onclick="showToast('Ajoutez une entrée depuis la ligne d’un ingrédient')">＋ Entrée de stock</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stathead">Références actives</div><strong id="stockActive">—</strong><span class="muted">Ingrédients & boissons</span></div>
+          <div class="stat"><div class="stathead">Sous le seuil</div><strong id="stockLow">—</strong><span class="trend" style="color:#b27a2e">À réapprovisionner</span></div>
+          <div class="stat"><div class="stathead">Bons de commande</div><strong>03</strong><span class="muted">En cours</span></div>
+          <div class="stat"><div class="stathead">Fournisseurs</div><strong>12</strong><span class="muted">Référencés</span></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h3>État des stocks</h3><button class="btn secondary" onclick="showToast('Inventaire — démonstration')">Nouvel inventaire</button></div>
+          <table class="table">
+            <thead><tr><th>Ingrédient</th><th>Quantité</th><th>Seuil minimum</th><th>État</th><th>Action</th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LIVRAISONS -->
+      <section class="page" id="delivery">
+        <div class="welcome">
+          <div><div class="eyebrow">SERVICE CLIENT</div><h1>Suivi des livraisons</h1><div class="sub">Affectation des livreurs, zones desservies et statuts de livraison.</div></div>
+          <button class="btn" onclick="showToast('Affectez un livreur depuis le tableau ci-dessous')">＋ Affecter un livreur</button>
+        </div>
+        <div class="panel">
+          <table class="table">
+            <thead><tr><th>Commande</th><th>Client</th><th>Livreur</th><th>Frais</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody id="deliveryBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAISSE -->
+      <section class="page" id="cash">
+        <div class="welcome">
+          <div><div class="eyebrow">ENCAISSEMENT</div><h1>Caisse & paiements</h1><div class="sub">Paiements en espèces, Wave, Orange Money et carte ; facture et clôture.</div></div>
+          <button class="btn" onclick="showToast('Encaissez depuis le détail d’une commande')">＋ Encaisser une commande</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stathead">Total encaissé</div><strong id="cashTotal">—</strong><span class="muted">Aujourd'hui</span></div>
+          <div class="stat"><div class="stathead">Espèces</div><strong id="cashEspeces">—</strong><span class="muted" id="cashEspecesPct"></span></div>
+          <div class="stat"><div class="stathead">Wave / Orange</div><strong id="cashMobile">—</strong><span class="muted" id="cashMobilePct"></span></div>
+          <div class="stat"><div class="stathead">Carte</div><strong id="cashCarte">—</strong><span class="muted" id="cashCartePct"></span></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h3>Derniers règlements</h3><button class="btn gold" onclick="showToast('Caisse clôturée · Écart 0 FCFA')">Clôturer la caisse</button></div>
+          <table class="table">
+            <thead><tr><th>Référence</th><th>Montant</th><th>Moyen</th><th>Facture</th><th>Statut</th></tr></thead>
+            <tbody id="cashBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CLIENTS -->
+      <section class="page" id="clients">
+        <div class="welcome">
+          <div><div class="eyebrow">RELATION CLIENT</div><h1>Clients & fidélité</h1><div class="sub">Fichier clients, historique des commandes, avis et points de fidélité.</div></div>
+          <button class="btn" onclick="showToast('Les clients sont créés automatiquement par les commandes')">＋ Nouveau client</button>
+        </div>
+        <div class="panel">
+          <table class="table">
+            <thead><tr><th>Client</th><th>Téléphone</th><th>Commandes</th><th>Points</th><th>Dernière visite</th></tr></thead>
+            <tbody id="clientsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RAPPORTS -->
+      <section class="page" id="reports">
+        <div class="welcome">
+          <div><div class="eyebrow">PILOTAGE</div><h1>Rapports & statistiques</h1><div class="sub">Indicateurs de ventes, marges, stocks et activité du restaurant.</div></div>
+          <button class="btn" onclick="showToast('Export PDF / Excel — démonstration')">Exporter PDF / Excel</button>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <div class="panelhead"><h3>Chiffre d'affaires hebdomadaire</h3><span class="muted">FCFA · 7 derniers jours</span></div>
+            <div class="barlist" id="weeklyBars"></div>
+          </div>
+          <div class="panel">
+            <h3>Indicateurs clés</h3>
+            <div class="activity" style="margin-top:20px">
+              <div class="event"><i class="dot"></i><div><b>Panier moyen</b><small id="kpiPanier">—</small></div></div>
+              <div class="event"><i class="dot"></i><div><b>Temps moyen de préparation</b><small>24 minutes</small></div></div>
+              <div class="event"><i class="dot"></i><div><b>Taux de livraison à temps</b><small>92 %</small></div></div>
+              <div class="event"><i class="dot"></i><div><b>Écart de caisse</b><small>0 FCFA · à confirmer à la clôture</small></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="muted" style="text-align:center;padding:28px 0 8px">Projet fonctionnel · API FastAPI + SQLite · LA CASE BLEUE, Grand-Bassam</div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card" id="modalCard"><div id="modalBody"></div></div>
+</div>
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

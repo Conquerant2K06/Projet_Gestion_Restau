@@ -1,492 +1,396 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Copa del Mare — Site client & solution de gestion</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA CASE BLEUE — Restaurant Français · Grand-Bassam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/public.css">
+<style>[hidden]{display:none !important}</style>
 </head>
-<body class="mode-public">
+<body>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="topbar-inner">
-    <div class="logo" data-page="accueil">COPA DEL <span>MARE</span></div>
-    <div class="mode-switch">
-      <button class="on" data-mode="public">Site client</button>
+<header class="p-header">
+  <div class="p-header-in">
+    <div class="p-brand" onclick="showPage('home')">
+      <div class="mark">C</div>
+      <div><b>LA CASE BLEUE</b><small>Restaurant Français · Grand-Bassam</small></div>
     </div>
-    <div class="top-actions">
-      <button data-page="panier">🛒 Panier <span id="cartCount" class="cart-count">0</span></button>
-      <button data-page="connexion" id="btnAuth">Connexion</button>
+    <nav class="p-nav">
+      <a class="active" data-p="home" onclick="showPage('home')">Accueil</a>
+      <a data-p="menu" onclick="showPage('menu')">Notre Carte</a>
+      <a data-p="reservation" onclick="showPage('reservation')">Réservation</a>
+      <a data-p="auth" onclick="showPage('auth')" id="navAuth">Connexion</a>
+      <a onclick="logout()" id="navLogout" style="display:none">Déconnexion</a>
+    </nav>
+    <div class="p-header-actions">
+      <button class="p-cart-link" onclick="showPage('cart')">🛒 <span>Panier</span> <b id="headerCartCount">0</b></button>
+      <button class="p-btn" onclick="showPage('reservation')">Réserver une table</button>
+      <a class="p-admin-link" id="navAdmin" href="admin.html" hidden>Espace gérant</a>
+      <button class="p-burger" onclick="toggleMobileNav()">☰</button>
     </div>
   </div>
-</div>
-
-<!-- PUBLIC SUBNAV -->
-<div class="subnav subnav-public">
-  <div class="subnav-inner">
-    <button class="on" data-page="accueil">Accueil</button>
-    <button data-page="menu">Menu</button>
-    <button data-page="reservation">Réservation</button>
-    <button data-page="suivi">Suivi commande</button>
-    <button data-page="panier">Panier</button>
-    <button data-page="contact">Contact</button>
-    <button data-page="inscription">Créer un compte</button>
+  <div class="p-mobile-nav" id="mobileNav">
+    <a data-p="home" onclick="showPage('home')">Accueil</a>
+    <a data-p="menu" onclick="showPage('menu')">Notre Carte</a>
+    <a data-p="reservation" onclick="showPage('reservation')">Réservation</a>
+    <a data-p="cart" onclick="showPage('cart')">Panier</a>
+    <a data-p="auth" onclick="showPage('auth')" id="navAuthM">Connexion</a>
+    <a onclick="logout()" id="navLogoutM" style="display:none">Déconnexion</a>
+    <a href="admin.html" id="navAdminM" hidden>Espace gérant</a>
   </div>
-</div>
+</header>
 
-<!-- ADMIN SUBNAV -->
-<div class="subnav subnav-admin">
-  <div class="subnav-inner">
-    <button class="on" data-page="salle">Plan de salle</button>
-    <button data-page="commande">Prise de commande</button>
-    <button data-page="cuisine">Cuisine</button>
-    <button data-page="caisse">Caisse</button>
-    <button data-page="stock">Stocks</button>
-    <button data-page="dash">Tableau de bord</button>
-    <button data-page="adds">Accompagnements</button>
-  </div>
-</div>
-
-<main>
-
-<!-- ============ ACCUEIL ============ -->
-<section id="accueil" class="view on">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="tagline">RESTAURANT ITALIEN · GRAND-BASSAM</div>
-      <h1>La mer et l'Italie<br>dans votre assiette.</h1>
-      <p>Poissons frais livrés par les pêcheurs de Bassam, pizzas au feu de bois, pâtes maison. Une cuisine authentique face à l'océan, au cœur du Quartier France.</p>
-      <div class="hero-actions">
-        <button class="btn" data-page="menu">Voir le menu →</button>
-        <button class="btn ghost" data-page="reservation">Réserver une table</button>
+<!-- ================= ACCUEIL ================= -->
+<section class="p-page active" id="p-home">
+  <div class="p-hero">
+    <div class="p-watermark">RESTAURANT</div>
+    <div class="p-hero-left">
+      <svg class="p-leaf" viewBox="0 0 130 50" fill="none" stroke="#c99c55" stroke-width="1.1" stroke-linecap="round">
+        <path d="M4 44 C34 42 62 34 84 21 C100 11 116 7 126 5 C118 22 104 36 86 43 C66 50 36 50 4 44 Z"/>
+        <path d="M4 44 C40 34 78 21 126 5"/>
+        <path d="M30 41 L36 32 M46 37 L52 27 M62 31 L68 20 M78 24 L84 14 M94 16 L98 9 M48 35 L42 28 M66 28 L60 20 M84 19 L79 12"/>
+      </svg>
+      <div class="p-eyebrow">Cuisine française · Grand-Bassam · Depuis 2018</div>
+      <h1>L'art de la table française, <em>face à l'océan</em></h1>
+      <p class="lead">Une cuisine raffinée, des produits frais du jour et une terrasse paisible au cœur de Grand-Bassam. Découvrez La Case Bleue, l'élégance du goût à l'ivoirienne.</p>
+      <div class="p-hero-actions">
+        <button class="p-btn" onclick="showPage('menu')">Découvrir notre carte</button>
+        <button class="p-btn ghost" onclick="showPage('reservation')">Réserver une table</button>
       </div>
+      <div class="p-hero-phone">ou appelez-nous <b>+225 07 09 02 90 20</b></div>
     </div>
-  </div>
-
-  <div class="section-head">
-    <h2>Plats signature</h2>
-    <button class="btn ghost sm" data-page="menu">Tout le menu →</button>
-  </div>
-  <div class="prod-grid" id="signatureGrid"></div>
-
-  <!-- SECTION AVANTAGES AVEC IMAGES -->
-  <div class="cards" style="margin-top:30px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-    <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80" alt="Poissons frais" style="width:100%;height:140px;object-fit:cover;">
-      <div style="padding:20px;">
-        <h3>Poissons frais du jour</h3>
-        <p style="font-size:13px;color:var(--gris);margin:0">Livrés chaque matin par les pêcheurs de Bassam.</p>
-      </div>
-    </div>
-    <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-      <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=400&q=80" alt="Pizzas au feu de bois" style="width:100%;height:140px;object-fit:cover;">
-      <div style="padding:20px;">
-        <h3>Pizzas au feu de bois</h3>
-        <p style="font-size:13px;color:var(--gris);margin:0">Plus de 30 pizzas préparées à la commande.</p>
-      </div>
-    </div>
-    <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-      <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=400&q=80" alt="Livraison" style="width:100%;height:140px;object-fit:cover;">
-      <div style="padding:20px;">
-        <h3>Livraison Glovo</h3>
-        <p style="font-size:13px;color:var(--gris);margin:0">Commandez en ligne ou par téléphone.</p>
-      </div>
-    </div>
-    <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
-      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80" alt="Cave à vin" style="width:100%;height:140px;object-fit:cover;">
-      <div style="padding:20px;">
-        <h3>Cave à vin & bar</h3>
-        <p style="font-size:13px;color:var(--gris);margin:0">Vins italiens et cocktails maison.</p>
+    <div class="p-hero-right">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80" alt="Assiette gastronomique">
+      <div class="p-badge">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text><textPath href="#cp" startOffset="0">CUISINE FRANÇAISE · GRAND-BASSAM · DEPUIS 2018 · </textPath></text>
+        </svg>
+        <div class="core">✦</div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ============ MENU ============ -->
-<section id="menu" class="view">
-  <h1>Notre carte</h1>
-  <p class="muted">Poissons frais, pâtes, pizzas et spécialités italiennes.</p>
-  <div class="filters" id="categoryFilters"></div>
-  <div class="prod-grid" id="menuGrid"></div>
-</section>
-
-<!-- ============ PRODUIT ============ -->
-<section id="produit" class="view">
-  <button class="btn ghost sm" data-page="menu" style="margin-bottom:16px">← Retour au menu</button>
-  <div class="cart-layout">
-    <div class="card" style="padding:0;overflow:hidden">
-      <div class="product-hero" id="pImg">🐟</div>
-    </div>
-    <div class="card">
-      <span class="tag" id="pCat">Poissons</span>
-      <h1 style="margin:10px 0 6px;font-size:24px" id="pName">Thon braisé</h1>
-      <div class="price-lg" id="pPrice">8 000 F</div>
-      <p class="muted" id="pDesc"></p>
-      <hr class="sep">
-      <div class="form-group"><label>Cuisson</label>
-        <select id="pCook"><option>Braisé</option><option>Frit</option><option>Grillé</option><option>À la vapeur</option></select>
-      </div>
-      <div class="form-group"><label>Note (allergies, préférences)</label>
-        <input type="text" id="pNote" placeholder="Ex : sans piment"></div>
-      <div class="qty-row">
-        <div class="qty"><button id="qMinus">−</button><span id="pQty">1</span><button id="qPlus">+</button></div>
-        <span class="price-lg" id="pTotal">8 000 F</span>
-      </div>
-      <button class="btn vert block" id="btnAddToCart">Ajouter au panier</button>
+  <div class="p-strip">
+    <div class="p-strip-in">
+      <div class="p-strip-item"><span class="ic">✦</span><div><b>Cuisine française authentique</b>Recettes du terroir & saveurs locales</div></div>
+      <div class="p-strip-item"><span class="ic">❖</span><div><b>Produits frais du jour</b>Marché & pêche du matin</div></div>
+      <div class="p-strip-item"><span class="ic">◈</span><div><b>Terrasse face à l'océan</b>Cadre paisible à Grand-Bassam</div></div>
+      <div class="p-strip-item"><span class="ic">✧</span><div><b>Service soigné</b>Accueil chaleureux & attentionné</div></div>
     </div>
   </div>
-</section>
 
-<!-- ============ PANIER ============ -->
-<section id="panier" class="view">
-  <h1>Mon panier</h1>
-  <div class="cart-layout">
-    <div class="card" id="cartItems"></div>
-    <div>
-      <div class="card">
-        <h3 style="margin-bottom:12px">Récapitulatif</h3>
-        <div class="totals-row"><span>Sous-total</span><span id="cartSubtotal">0 F</span></div>
-        <div class="totals-row"><span>Livraison</span><span id="cartDelivery">1 500 F</span></div>
-        <div class="totals-row"><span>Remise fidélité</span><span style="color:var(--vert)" id="cartDiscount">−0 F</span></div>
-        <div class="totals-row big"><span>Total</span><span id="cartTotal">0 F</span></div>
-        <button class="btn vert block" style="margin-top:16px" data-page="checkout">Passer commande →</button>
-        <button class="btn ghost block" style="margin-top:8px" data-page="menu">Continuer mes achats</button>
-      </div>
-      <div class="card" style="margin-top:14px;background:#faf7f1">
-        <p style="font-size:12px;color:var(--gris);margin:0">💡 Commandez par téléphone au <b>07 12 40 12 40</b> ou via Glovo.</p>
+  <section class="p-section">
+    <div class="p-wrap">
+      <div class="p-philo">
+        <div class="p-philo-img"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Chef en cuisine"></div>
+        <div class="p-philo-text">
+          <div class="kicker">Notre philosophie</div>
+          <h2>La parole du Chef</h2>
+          <div class="diamond"></div>
+          <blockquote>« Selon le jour de votre visite, vous vivrez l'une de nos créations. Chaque assiette raconte notre terroir, entre tradition française et produits d'ici. »</blockquote>
+          <p>Sur trois niveaux face à la lagune, notre salle lumineuse et notre terrasse vous offrent une vue imprenable sur l'océan et la ville de Grand-Bassam. Une cuisine de saison, généreuse et sincère, à savourer dans un cadre pensé pour ralentir.</p>
+          <div class="p-sign">— Le Chef, La Case Bleue</div>
+        </div>
+        <div class="p-philo-img"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Dressage en cuisine"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ CHECKOUT ============ -->
-<section id="checkout" class="view">
-  <h1>Finaliser ma commande</h1>
-  <div class="cart-layout">
-    <div>
-      <div class="card" style="margin-bottom:16px">
-        <h3>Mode de réception</h3>
-        <div class="filters" style="margin-bottom:0">
-          <button class="on">🚴 Livraison</button><button>🛍️ Retrait</button><button>🍽️ Sur place</button>
+  <section class="p-section" style="padding-top:0">
+    <div class="p-wrap">
+      <div class="p-sec-head">
+        <div class="kicker">La carte</div>
+        <h2>Les incontournables</h2>
+        <p>Une sélection de nos plats signature, préparés à la commande avec des produits frais.</p>
+        <div class="diamond"></div>
+      </div>
+      <div class="p-dishes" id="homeDishes"></div>
+      <div style="text-align:center;margin-top:34px"><button class="p-btn dark" onclick="showPage('menu')">Voir toute la carte →</button></div>
+    </div>
+  </section>
+
+  <section class="p-section" style="padding-top:0">
+    <div class="p-wrap">
+      <div class="p-cta">
+        <div>
+          <div class="p-eyebrow">Une table vous attend</div>
+          <h2>Une envie de bien manger ?</h2>
+          <p>Réservez votre table en quelques clics ou commandez à emporter. Notre équipe vous accueille du lundi au dimanche.</p>
+        </div>
+        <div class="p-cta-actions">
+          <button class="p-btn" onclick="showPage('reservation')">Réserver une table</button>
+          <button class="p-btn ghost" onclick="showPage('menu')">Commander</button>
         </div>
       </div>
-      <div class="card">
-        <h3>Coordonnées</h3>
-        <div class="form-row">
-          <div class="form-group"><label>Nom</label><input type="text" placeholder="Kadio"></div>
-          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Elio"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= CARTE ================= -->
+<section class="p-page" id="p-menu">
+  <div class="p-page-banner">
+    <div class="p-wrap">
+      <div class="p-eyebrow">Notre carte</div>
+      <h1>La Carte</h1>
+      <p>Entrées, poissons, viandes, desserts et boissons : une sélection de saison, préparée à la commande avec des produits frais.</p>
+    </div>
+  </div>
+  <div class="p-wrap" style="padding:34px 28px 90px">
+    <div class="p-cats" id="cats"></div>
+    <div class="p-menu-grid" id="menuGrid"></div>
+  </div>
+  <button class="p-cart-fab" onclick="showPage('cart')">🛒 Panier <span class="count" id="fabCount">0</span></button>
+</section>
+
+<!-- ================= PANIER ================= -->
+<section class="p-page" id="p-cart">
+  <div class="p-page-banner">
+    <div class="p-wrap">
+      <div class="p-eyebrow">Commande</div>
+      <h1>Votre panier</h1>
+      <p>Vérifiez votre commande, choisissez votre mode de service et réglez en toute simplicité.</p>
+    </div>
+  </div>
+  <div class="p-wrap" style="padding:34px 28px 80px">
+    <div class="p-cart-layout">
+      <div>
+        <div class="p-cart-list" id="cartList"></div>
+        <div id="cartEmpty" class="p-empty" style="display:none">
+          <div class="big">🛒</div>
+          <h3 style="font:600 24px var(--serif);color:var(--navy);margin:0 0 8px">Votre panier est vide</h3>
+          <p style="font-size:12.5px;line-height:1.7;margin:0 0 18px">Découvrez notre carte et ajoutez vos plats préférés.</p>
+          <button class="p-btn dark" onclick="showPage('menu')">Voir la carte</button>
         </div>
-        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="07 12 40 12 40"></div>
-        <div class="form-group"><label>Adresse de livraison</label><textarea placeholder="Quartier France, Grand-Bassam…"></textarea></div>
-        <div class="form-group"><label>Instructions (facultatif)</label><input type="text" placeholder="Immeuble bleu, 2e étage…"></div>
       </div>
-    </div>
-    <div class="card">
-      <h3>Paiement</h3>
-      <div class="filters" style="margin-bottom:12px">
-        <button class="on">Wave</button><button>Orange Money</button><button>MTN</button><button>Carte</button><button>Espèces</button>
-      </div>
-      <div class="totals-row"><span>Sous-total</span><span id="coSubtotal">0 F</span></div>
-      <div class="totals-row"><span>Livraison</span><span>1 500 F</span></div>
-      <div class="totals-row big"><span>Total</span><span id="coTotal">0 F</span></div>
-      <button class="btn vert block" style="margin-top:16px" id="btnConfirmOrder">Confirmer la commande</button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SUIVI ============ -->
-<section id="suivi" class="view">
-  <h1>Suivi de commande</h1>
-  <div class="card" style="max-width:640px">
-    <div class="form-row">
-      <div class="form-group">
-        <label>Numéro de commande</label>
-        <input type="number" id="trackOrderId" placeholder="Ex: 1" min="1">
-      </div>
-      <div style="display:flex;align-items:flex-end;padding-bottom:14px">
-        <button class="btn block" id="btnTrackOrder">Rechercher</button>
-      </div>
-    </div>
-    
-    <div id="trackingResult" style="display:none;">
-      <hr class="sep">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-        <b>Commande #<span id="trackIdDisplay"></span></b>
-        <span class="tag" id="trackStatusDisplay">En cours</span>
-      </div>
-      <p class="muted" id="trackDetails"></p>
-      
-      <div class="timeline" id="trackTimeline">
-        <div class="tl-step" id="step-1"><h4>Commande reçue</h4><p>Validée par le restaurant</p></div>
-        <div class="tl-step" id="step-2"><h4>En préparation</h4><p>Le chef prépare vos plats</p></div>
-        <div class="tl-step" id="step-3"><h4>Prête</h4><p>En attente du service ou du livreur</p></div>
-        <div class="tl-step" id="step-4"><h4>Terminée</h4><p>Bon appétit !</p></div>
-      </div>
+      <aside class="p-summary" id="cartSummary">
+        <h3>Récapitulatif</h3>
+        <div class="muted" style="margin-bottom:12px">Choisissez votre mode de service</div>
+        <div class="p-mode" id="modes">
+          <button class="active" data-m="Sur place">Sur place</button>
+          <button data-m="À emporter">À emporter</button>
+          <button data-m="Livraison">Livraison</button>
+        </div>
+        <div class="p-coord">
+          <label class="p-label" style="margin-top:0">Vos coordonnées</label>
+          <input class="p-input" id="ordName" placeholder="Nom (ex. Koné A.)">
+          <input class="p-input" id="ordPhone" placeholder="Téléphone">
+          <select class="p-input" id="ordTable"></select>
+        </div>
+        <div class="muted" style="margin-bottom:2px">Moyen de paiement</div>
+        <div class="p-pay">
+          <label><input type="radio" name="pay" value="Wave" checked> <span>📱 Wave</span></label>
+          <label><input type="radio" name="pay" value="Orange Money"> <span>🟠 Orange Money</span></label>
+          <label><input type="radio" name="pay" value="Espèces"> <span>💵 Espèces à la caisse</span></label>
+          <label><input type="radio" name="pay" value="Carte"> <span>💳 Carte bancaire</span></label>
+        </div>
+        <div id="sumRows"></div>
+        <div class="sum-row total"><span>Total</span><strong><span id="sumTotal">0</span> <small>FCFA</small></strong></div>
+        <button class="p-res-next" style="margin-top:16px" onclick="placeOrder()">Passer commande →</button>
+        <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--muted)">Paiement sécurisé · Confirmation immédiate</div>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- ============ RÉSERVATION ============ -->
-<section id="reservation" class="view">
-  <h1>Réserver une table</h1>
-  <div class="cart-layout">
-    <div class="card">
-      <div class="form-row">
-        <div class="form-group"><label>Nom</label><input type="text" placeholder="Votre nom"></div>
-        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="07 12 40 12 40"></div>
+<!-- ================= RÉSERVATION ================= -->
+<section class="p-page" id="p-reservation">
+  <div class="p-reservation">
+    <div class="p-res-wrap" style="padding-top:54px">
+      <div class="p-eyebrow" style="color:var(--teal)">Réservation</div>
+      <h1 style="font:600 clamp(32px,4vw,44px) var(--serif);color:var(--navy);margin:6px 0 8px">Réservez votre table</h1>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 6px">Votre visite se déroule sans attente — réservez avant de venir.</p>
+      <div class="p-steps">
+        <div class="p-step active" id="st1"><span class="dot"></span> Réservation</div>
+        <div class="p-step" id="st2"><span class="dot"></span> Vos coordonnées</div>
+        <div class="p-step" id="st3"><span class="dot"></span> Confirmation</div>
       </div>
-      <div class="form-row">
-        <div class="form-group"><label>Date</label><input type="date"></div>
-        <div class="form-group"><label>Heure</label><input type="time" value="20:30"></div>
+
+      <div id="resStep1">
+        <div class="p-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h3 style="margin:0">Choisissez une date</h3>
+            <span class="muted">7 prochains jours</span>
+          </div>
+          <div class="p-dates" id="dateList"></div>
+        </div>
+        <div class="p-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="margin:0">Combien de personnes ?</h3>
+            <span id="peopleLabel" style="font:700 15px var(--serif);color:var(--teal)">4 personnes</span>
+          </div>
+          <div class="p-people" id="peopleList"></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:12px">Pour les groupes de plus de 8 personnes, contactez-nous via WhatsApp.</div>
+        </div>
+        <div class="p-card">
+          <h3>Quel service souhaitez-vous ?</h3>
+          <div class="p-service" id="serviceList">
+            <button data-s="dejeuner"><b>Déjeuner</b><small>12h00 – 15h00</small></button>
+            <button class="active" data-s="diner"><b>Dîner</b><small>19h00 – 22h30</small></button>
+            <button data-s="custom"><b>Personnalisé</b><small>Événement privé</small></button>
+          </div>
+          <div style="margin-top:16px">
+            <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--muted)">Heure d'arrivée</div>
+            <div class="p-slots" id="slotList"></div>
+          </div>
+        </div>
+        <button class="p-res-next" onclick="resNext()">Suivant →</button>
+        <div style="height:60px"></div>
       </div>
-      <div class="form-row">
-        <div class="form-group"><label>Couverts</label><select><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>+ de 6</option></select></div>
-        <div class="form-group"><label>Espace</label><select><option>Salle</option><option>Terrasse</option><option>Bar</option><option>Cave à vin</option></select></div>
+
+      <div id="resStep2" style="display:none">
+        <div class="p-card">
+          <h3>Vos coordonnées</h3>
+          <div>
+            <label class="p-label">Nom complet *</label><input class="p-input" id="resName" placeholder="Ex. Marie Koné">
+            <label class="p-label">Téléphone *</label><input class="p-input" id="resPhone" placeholder="+225 07 09 02 90 20">
+            <label class="p-label">E-mail</label><input class="p-input" id="resEmail" placeholder="vous@exemple.com">
+            <label class="p-label">Demande particulière</label><input class="p-input" id="resNotes" placeholder="Anniversaire, table en terrasse, allergies…">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="p-res-next" style="background:#e9eeeb;color:var(--navy)" onclick="resPrev()">← Retour</button>
+          <button class="p-res-next" onclick="resNext()">Suivant →</button>
+        </div>
+        <div style="height:60px"></div>
       </div>
-      <div class="form-group"><label>Occasion (facultatif)</label><select><option>Aucune</option><option>Anniversaire</option><option>Dîner romantique</option><option>Repas d'affaires</option></select></div>
-      <div class="form-group"><label>Demande spéciale</label><textarea placeholder="Allergies, préférences…"></textarea></div>
-      <div class="checkbox-row"><input type="checkbox" id="acompte"><label for="acompte">Verser un acompte de 5 000 F par Wave pour garantir ma réservation.</label></div>
-      <button class="btn vert block" id="btnResa">Confirmer la réservation</button>
+
+      <div id="resStep3" style="display:none">
+        <div class="p-card" id="resSummary"></div>
+        <div style="display:flex;gap:12px">
+          <button class="p-res-next" style="background:#e9eeeb;color:var(--navy)" onclick="resPrev()">← Retour</button>
+          <button class="p-res-next" onclick="confirmRes()">Confirmer la réservation</button>
+        </div>
+        <div style="height:60px"></div>
+      </div>
+
+      <div id="resSuccess" style="display:none">
+        <div class="p-card" style="text-align:center;padding:44px 30px">
+          <div style="width:64px;height:64px;border-radius:50%;background:#e9f4ee;color:var(--teal);display:grid;place-items:center;font-size:28px;margin:0 auto 18px">✓</div>
+          <h3 style="font:600 28px var(--serif);color:var(--navy);margin:0 0 10px">Réservation confirmée !</h3>
+          <p style="color:var(--muted);font-size:13px;line-height:1.7;max-width:420px;margin:0 auto 18px">Merci <b id="resSuccessName">—</b>, votre table est réservée. Vous recevrez une confirmation par SMS.</p>
+          <div style="display:inline-block;background:#f6f8f5;border:1px dashed var(--line);border-radius:12px;padding:12px 20px;font-size:12px;color:var(--navy)">Référence : <b id="resRef">—</b></div>
+          <div style="margin-top:24px"><button class="p-btn dark" onclick="showPage('home')">Retour à l'accueil</button></div>
+        </div>
+        <div style="height:60px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNEXION / INSCRIPTION ================= -->
+<section class="p-page" id="p-auth">
+  <div class="p-auth-wrap">
+    <div class="p-auth">
+      <div class="p-auth-left">
+        <div class="p-brand" style="margin-bottom:26px">
+          <div class="mark">C</div>
+          <div><b>LA CASE BLEUE</b><small>Restaurant Français</small></div>
+        </div>
+        <h2>Rejoignez<br><em style="color:var(--gold-light)">La Case Bleue</em></h2>
+        <p>Devenez membre et profitez d'une expérience privilégiée : réservations rapides, offres exclusives et suivi de vos commandes.</p>
+        <div class="perks">
+          <div><span>✓</span> Réservation de table instantanée</div>
+          <div><span>✓</span> Offres et menus réservés aux membres</div>
+          <div><span>✓</span> Historique de vos commandes</div>
+          <div><span>✓</span> Invitations aux soirées du Chef</div>
+        </div>
+      </div>
+      <div class="p-auth-right">
+        <div class="p-auth-tabs">
+          <button class="active" id="tabLogin" onclick="authTab('login')">Connexion</button>
+          <button id="tabSignup" onclick="authTab('signup')">Créer un compte</button>
+        </div>
+        <form id="loginForm" onsubmit="doLogin(event)">
+          <h3>Bon retour parmi nous</h3>
+          <p class="hint">Connectez-vous pour gérer vos réservations et commandes.</p>
+          <div class="p-field"><label class="p-label" style="margin-top:0">E-mail</label>
+            <input type="email" id="loginEmail" required placeholder="vous@exemple.com"></div>
+          <div class="p-field"><label class="p-label" style="margin-top:0">Mot de passe</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:4px 0 18px">
+            <label style="display:flex;gap:7px;align-items:center"><input type="checkbox"> Se souvenir de moi</label>
+            <a href="#" style="color:var(--teal);font-weight:600;text-decoration:none">Mot de passe oublié ?</a>
+          </div>
+          <button class="p-res-next" type="submit">Se connecter</button>
+        </form>
+        <form id="signupForm" style="display:none" onsubmit="doSignup(event)">
+          <h3>Créer votre compte</h3>
+          <p class="hint">Quelques secondes suffisent pour rejoindre le club.</p>
+          <div class="p-field"><label class="p-label" style="margin-top:0">Nom complet</label>
+            <input id="signupName" required placeholder="Alexandra Monroe"></div>
+          <div class="p-field"><label class="p-label" style="margin-top:0">E-mail</label>
+            <input type="email" id="signupEmail" required placeholder="vous@exemple.com"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="p-field"><label class="p-label" style="margin-top:0">Mot de passe</label>
+              <input type="password" id="signupPassword" required minlength="8" placeholder="Min. 8 caractères"></div>
+            <div class="p-field"><label class="p-label" style="margin-top:0">Confirmation</label>
+              <input type="password" id="signupPassword2" required minlength="8" placeholder="••••••••"></div>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted);margin:4px 0 16px">En créant un compte, vous acceptez nos <a href="#" style="color:var(--teal)">Conditions d'utilisation</a> et notre <a href="#" style="color:var(--teal)">Politique de confidentialité</a>.</div>
+          <button class="p-res-next" type="submit">Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="p-footer">
+  <div class="p-footer-in">
+    <div>
+      <div class="p-brand" style="margin-bottom:14px">
+        <div class="mark">C</div>
+        <div><b>LA CASE BLEUE</b><small>Restaurant Français</small></div>
+      </div>
+      <p style="font-size:12px;line-height:1.8;color:#8fa5a0;margin:0;max-width:300px">Restaurant français à Grand-Bassam. Cuisine de saison, poissons braisés et douceurs maison, face à l'océan.</p>
     </div>
     <div>
-      <div class="card" style="margin-bottom:14px"><h3>📍 Nous trouver</h3>
-        <p class="muted">Quartier France, Grand-Bassam<br>Côte d'Ivoire<br><br><b>Tél :</b> 07 12 40 12 40</p></div>
-      <div class="card" style="margin-bottom:14px"><h3>🕐 Horaires</h3>
-        <p class="muted">Lun – Dim : 12h – 23h<br>Service continu le week-end</p></div>
-      <div class="card"><h3>💡 Bon à savoir</h3>
-        <p class="muted">Pour les groupes de +8 personnes, appelez-nous. La cave à vin est privatisable sur demande.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="view">
-  <h1>Nous contacter</h1>
-  <div class="cart-layout">
-    <div class="card">
-      <div class="form-group"><label>Nom</label><input type="text"></div>
-      <div class="form-group"><label>Email</label><input type="email"></div>
-      <div class="form-group"><label>Sujet</label><select><option>Renseignement</option><option>Réclamation</option><option>Événement privé</option><option>Partenariat</option></select></div>
-      <div class="form-group"><label>Message</label><textarea></textarea></div>
-      <button class="btn block" id="btnContact">Envoyer</button>
+      <h5>Horaires</h5>
+      <ul>
+        <li>Lun – Jeu · 12h00 – 22h30</li>
+        <li>Ven – Sam · 12h00 – 23h30</li>
+        <li>Dimanche · 12h00 – 22h00</li>
+      </ul>
     </div>
     <div>
-      <div class="card" style="margin-bottom:14px"><h3>Adresse</h3>
-        <p class="muted">Quartier France<br>Grand-Bassam, Côte d'Ivoire<br>Code Plus : 57W5+H89</p></div>
-      <div class="card" style="margin-bottom:14px"><h3>Suivez-nous</h3>
-        <p style="font-size:13px;margin:0"><a href="#">Instagram @copadelmare.ci</a></p>
-        <p style="font-size:13px;margin:6px 0 0"><a href="#">Glovo · Commander en ligne</a></p></div>
-      <div class="card"><h3>Note Google</h3>
-        <p class="muted">⭐ 4,6 / 5 · 89 avis</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONNEXION CLIENT ============ -->
-<section id="connexion" class="view">
-  <div class="auth-wrap">
-    <div class="auth-logo">
-      <div class="logo-big">COPA DEL <span>MARE</span></div>
-      <p>BY ELIO · GRAND-BASSAM</p>
-    </div>
-    <h2>Connexion Client</h2>
-    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="vous@exemple.com"></div>
-    <div class="form-group"><label>Mot de passe</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
-    <div class="form-flex">
-      <label style="display:flex;gap:6px;align-items:center;font-size:12px;color:#555"><input type="checkbox"> Se souvenir de moi</label>
-    </div>
-    <button class="btn block" id="btnLogin">Se connecter</button>
-    <div class="divider">ou</div>
-    <div class="auth-alt">Pas encore de compte ? <a href="#" data-page="inscription">Créer un compte</a></div>
-  </div>
-</section>
-
-<!-- ============ ADMIN LOGIN ============ -->
-<section id="admin-login" class="view">
-  <div class="auth-wrap">
-    <div class="auth-logo">
-      <div class="logo-big">COPA DEL <span>MARE</span></div>
-      <p>ACCÈS RESTREINT · PERSONNEL</p>
-    </div>
-    <h2>Connexion Administration</h2>
-    <div class="form-group">
-      <label>Email Administrateur</label>
-      <input type="email" id="adminEmail" placeholder="admin@copadelmare.ci">
-    </div>
-    <div class="form-group">
-      <label>Mot de passe</label>
-      <input type="password" id="adminPassword" placeholder="••••••••">
-    </div>
-    <button class="btn block" id="btnAdminLogin">Accéder au tableau de bord</button>
-    <div class="auth-alt">
-      <a href="#" onclick="setMode('public'); return false;">← Retour au site client</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ INSCRIPTION ============ -->
-<section id="inscription" class="view">
-  <div class="auth-wrap">
-    <div class="auth-logo">
-      <div class="logo-big">COPA DEL <span>MARE</span></div>
-      <p>BY ELIO · GRAND-BASSAM</p>
-    </div>
-    <h2>Créer un compte</h2>
-    <div class="form-row">
-      <div class="form-group"><label>Prénom</label><input type="text" id="regPrenom" placeholder="Elio"></div>
-      <div class="form-group"><label>Nom</label><input type="text" id="regNom" placeholder="Kadio"></div>
-    </div>
-    <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="vous@exemple.com"></div>
-    <div class="form-group"><label>Mot de passe</label><input type="password" id="regPassword" placeholder="8 caractères minimum"></div>
-    <div class="checkbox-row"><input type="checkbox" id="cgu"><label for="cgu">J'accepte les <a href="#">conditions générales</a> et la <a href="#">politique de confidentialité</a>.</label></div>
-    <button class="btn vert block" id="btnRegister">Créer mon compte</button>
-    <div class="auth-alt">Déjà inscrit ? <a href="#" data-page="connexion">Se connecter</a></div>
-  </div>
-</section>
-
-<!-- ============ MON COMPTE ============ -->
-<section id="compte" class="view">
-  <h1>Mon compte</h1>
-  <div class="cart-layout">
-    <div>
-      <div class="card" style="margin-bottom:16px">
-        <h3>Profil</h3>
-        <p style="font-size:14px;margin:6px 0"><b id="profileName">Chargement...</b></p>
-        <p class="muted" style="margin:0" id="profileEmail">Chargement...</p>
-        <button class="btn ghost sm" style="margin-top:12px">Modifier</button>
-      </div>
-      <div class="card">
-        <h3>Historique des commandes</h3>
-        <table>
-          <tr><th>N°</th><th>Date</th><th>Total</th><th>Statut</th></tr>
-          <tr><td>CMD-0148</td><td>14/10/26</td><td>26 000 F</td><td><span class="tag res">En cours</span></td></tr>
-          <tr><td>CMD-0141</td><td>10/10/26</td><td>18 500 F</td><td><span class="tag libre">Livrée</span></td></tr>
-        </table>
-      </div>
+      <h5>Adresse</h5>
+      <ul>
+        <li>Boulevard de la Lagune</li>
+        <li>Grand-Bassam, Côte d'Ivoire</li>
+        <li>+225 07 09 02 90 20</li>
+        <li>contact@lacasebleue.ci</li>
+      </ul>
     </div>
     <div>
-      <div class="card" style="margin-bottom:14px">
-        <h3>Points fidélité</h3>
-        <div style="font-size:32px;font-weight:800;color:var(--or)">240 pts</div>
-        <p class="muted">Encore 60 points pour une pizza offerte !</p>
+      <h5>Newsletter</h5>
+      <p style="font-size:11.5px;line-height:1.7;color:#8fa5a0;margin:0 0 12px">Recevez nos suggestions du chef et nos événements.</p>
+      <div class="p-news">
+        <input placeholder="Votre e-mail">
+        <button onclick="showToast('Merci ! Vous êtes inscrit à la newsletter.')">→</button>
       </div>
-      <button class="btn rouge block" id="btnLogout">Se déconnecter</button>
     </div>
   </div>
-</section>
-
-<!-- ============ ADMIN : SALLE ============ -->
-<section id="salle" class="view">
-  <h2>Plan de salle — Service du soir</h2>
-  <div class="cards" id="tablesGrid"></div>
-  <p style="margin-top:14px">
-    <button class="btn">+ Nouvelle commande</button>
-    <button class="btn or">+ Réservation</button>
-  </p>
-</section>
-
-<!-- ============ ADMIN : COMMANDE ============ -->
-<section id="commande" class="view">
-  <h2>Prise de commande — Table 2</h2>
-  <div class="cart-layout">
-    <div class="prod-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" id="adminMenuGrid"></div>
-    <div class="card">
-      <b>Panier</b>
-      <div id="adminCartItems"></div>
-      <div class="totals-row big"><span>Total TTC</span><span id="adminCartTotal">0 F</span></div>
-      <button class="btn vert block" id="btnSendKitchen">Envoyer en cuisine</button>
-    </div>
+  <div class="p-footer-bottom">
+    © 2026 LA CASE BLEUE · Grand-Bassam — Tous droits réservés ·
+    <a href="admin.html" id="navAdminFooter" style="color:var(--gold-light)" hidden>Espace gérant</a>
   </div>
-</section>
-
-<!-- ============ ADMIN : CUISINE ============ -->
-<section id="cuisine" class="view">
-  <h2>Écran cuisine (KDS)</h2>
-  <div class="kds" id="kitchenGrid">
-    <p class="muted">Chargement des commandes...</p>
-  </div>
-</section>
-
-<!-- ============ ADMIN : CAISSE ============ -->
-<section id="caisse" class="view">
-  <h2>Caisse — Table 2</h2>
-  <div class="cart-layout">
-    <div class="card">
-      <div class="totals-row"><span>Thon braisé ×2</span><span>16 000 F</span></div>
-      <div class="totals-row"><span>Pizza Mare ×1</span><span>9 000 F</span></div>
-      <div class="totals-row big"><span>Total à payer</span><span>25 000 F</span></div>
-    </div>
-    <div class="card">
-      <b>Moyen de paiement</b>
-      <p><button class="btn block">Espèces</button></p>
-      <p><button class="btn or block">Wave</button></p>
-      <p><button class="btn vert block">Encaisser 25 000 F</button></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ADMIN : STOCKS ============ -->
-<section id="stock" class="view">
-  <h2>Stocks & approvisionnements</h2>
-  <table>
-    <tr><th>Ingrédient</th><th>Stock</th><th>Seuil</th><th>Statut</th></tr>
-    <tr><td>Thon frais</td><td>12 kg</td><td>8 kg</td><td><span class="tag libre">OK</span></td></tr>
-    <tr><td>Mozzarella</td><td>3 kg</td><td>5 kg</td><td><span class="tag occ">Alerte</span></td></tr>
-  </table>
-</section>
-
-<!-- ============ ADMIN : DASHBOARD ============ -->
-<section id="dash" class="view">
-  <h2>Tableau de bord — Gérant</h2>
-  <div class="cards">
-    <div class="stat-card">
-      <div class="t">CA Total</div>
-      <div class="big" id="statCA">0 F</div>
-    </div>
-    <div class="stat-card">
-      <div class="t">Commandes validées</div>
-      <div class="big" id="statOrders">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="t">Ticket moyen</div>
-      <div class="big" id="statAvg">0 F</div>
-    </div>
-  </div>
-  
-  <div class="card" style="margin-top: 20px;">
-    <h3>Activité récente</h3>
-    <p class="muted">Les statistiques se mettent à jour automatiquement en fonction des commandes passées sur le site client.</p>
-  </div>
-</section>
-
-<!-- ============ ADMIN : ACCOMPAGNEMENTS ============ -->
-<section id="adds" class="view">
-  <h2>Gestion des accompagnements</h2>
-  <div class="card">
-    <p class="muted">Cette page vous permettra de gérer les frites, alloco, attiéké, etc.</p>
-    <button class="btn mt-2">+ Ajouter un accompagnement</button>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-col"><h4>Copa del Mare</h4>
-      <p>Restaurant italien · spécialités de la mer<br>Quartier France, Grand-Bassam</p></div>
-    <div class="footer-col"><h4>Contact</h4>
-      <p><a href="tel:+2250712401240">07 12 40 12 40</a></p>
-      <p style="margin-top: 10px;"><a href="#" id="secretAdminLink" style="color: rgba(255,255,255,0.3); font-size: 11px; text-decoration: none;">Accès Personnel</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 Copa del Mare by Elio </div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="p-modal" id="orderModal">
+  <div class="p-modal-card">
+    <div style="width:64px;height:64px;border-radius:50%;background:#e9f4ee;color:var(--teal);display:grid;place-items:center;font-size:28px;margin:0 auto 16px">✓</div>
+    <h3 style="font:600 26px var(--serif);color:var(--navy);margin:0 0 8px">Commande envoyée !</h3>
+    <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:0 0 20px">Votre commande <b id="orderRef" style="color:var(--navy)">#CB-1049</b> a bien été transmise en cuisine. Vous serez prévenu dès qu'elle sera prête.</p>
+    <button class="p-btn dark" onclick="closeOrderModal()">Parfait, merci !</button>
+  </div>
+</div>
 
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/public.js"></script>
 </body>
 </html>
